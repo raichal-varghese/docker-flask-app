@@ -51,7 +51,7 @@ EXPOSE 5000
 
 # Container-level health check; Compose reads this for `service_healthy` waits
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -f http://localhost:5000/health || exit 1
+    CMD curl -f http://localhost:5000/healthcheck || exit 1
 
 # Gunicorn for production; 4 workers is a sensible default for small VMs
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", \
